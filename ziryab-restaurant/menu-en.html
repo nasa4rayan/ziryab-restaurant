@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Full Menu at Restaurant Ziryab - Discover our authentic Moroccan dishes, tajines, couscous, and specialties."
+    />
+    <title>Menu - Restaurant Ziryab | Authentic Moroccan Cuisine</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Additional Menu Page Styles */
+      .menu-page-header {
+        padding: 8rem 0 4rem;
+        background: var(--gradient-navy);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .menu-page-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('images/hero_restaurant_interior_1764612073750.png') center/cover;
+        opacity: 0.1;
+      }
+
+      .menu-page-header .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .menu-category {
+        padding: 4rem 0;
+        position: relative;
+      }
+
+      .menu-category:nth-child(even) {
+        background: var(--color-navy-soft);
+      }
+
+      .category-title {
+        text-align: center;
+        font-family: var(--font-primary);
+        font-size: 2.2rem;
+        color: var(--color-gold);
+        margin-bottom: 3rem;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        padding-bottom: 1rem;
+      }
+
+      .category-title i {
+        margin-right: 1rem;
+        font-size: 2rem;
+        vertical-align: middle;
+      }
+
+      .category-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 2px;
+        background: var(--gradient-gold);
+        border-radius: 2px;
+      }
+
+      .menu-items-list {
+        display: grid;
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .menu-item-row {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 2rem;
+        border-radius: 12px;
+        border-left: 4px solid var(--color-gold);
+        transition: var(--transition);
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .menu-item-row:hover {
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateX(10px);
+      }
+
+      /* Removed .menu-item-image styles */
+
+      .menu-item-details {
+        flex: 1;
+      }
+
+      .menu-item-details h3 {
+        font-family: var(--font-primary);
+        color: var(--color-gold);
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .menu-item-details p {
+        color: var(--color-sand);
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+
+      .menu-item-meta {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .meta-tag {
+        padding: 0.4rem 1rem;
+        background: rgba(212, 175, 55, 0.15);
+        color: var(--color-gold);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .price-highlight {
+        font-size: 1.3rem;
+        color: var(--color-gold-light);
+        font-weight: 700;
+      }
+
+      .language-selector {
+        position: fixed;
+        top: 100px;
+        right: 2rem;
+        background: rgba(10, 17, 40, 0.95);
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--color-gold);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .language-selector a {
+        padding: 0.5rem 1rem;
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--color-gold);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .language-selector a:hover,
+      .language-selector a.active {
+        background: var(--gradient-gold);
+        color: var(--color-navy);
+      }
+
+      /* Scanned Menu Styles */
+      .scanned-menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .scanned-menu-item {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-medium);
+        border: 2px solid var(--color-gold);
+        transition: var(--transition);
+      }
+
+      .scanned-menu-item:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-glow);
+      }
+
+      .menu-scan {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .menu-item-row {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .language-selector {
+          top: auto;
+          bottom: 10rem;
+          right: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <h2>
+            <span class="logo-main">Ziryab</span>
+            <span class="logo-sub">مطعم زرياب</span>
+          </h2>
+        </div>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="menu-en.html" class="nav-link active">Menu</a></li>
+          <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="index.html#reviews" class="nav-link">Reviews</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="tel:05377-33636" class="btn-call">
+            <i class="fas fa-phone"></i>
+            <span>Call Us</span>
+          </a>
+          <button class="btn-reserve">Reserve</button>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+      <a href="menu-fr.html">FR</a>
+      <a href="menu-en.html" class="active">EN</a>
+      <a href="menu-ar.html">AR</a>
+    </div>
+
+    <!-- Menu Page Header -->
+    <section class="menu-page-header">
+      <div class="container">
+        <span class="section-label">Our Menu</span>
+        <h1 class="section-title" style="color: var(--color-cream); margin-top: 1rem;">
+          Complete Menu
+        </h1>
+        <div class="title-decoration centered"></div>
+        <p class="section-subtitle">
+          Discover our delicious Moroccan specialties
+        </p>
+      </div>
+    </section>
+
+    <!-- Culinary Gallery Section -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-images"></i> Culinary Gallery</h2>
+        <div class="scanned-menu-grid">
+          <div class="scanned-menu-item">
+            <img src="images/salads_briouates_1764612146633.png" alt="Salads and Briouates" class="menu-scan" />
+          </div>
+          <div class="scanned-menu-item">
+            <img src="images/lamb_tajine_1764612100865.png" alt="Lamb Tajine" class="menu-scan" />
+          </div>
+          <div class="scanned-menu-item">
+            <img src="images/couscous_tajine_1764612161820.png" alt="Royal Couscous" class="menu-scan" />
+          </div>
+          <div class="scanned-menu-item">
+            <img src="images/moroccan_desserts_1764612193512.png" alt="Moroccan Pastries" class="menu-scan" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appetizers -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-salad"></i> Appetizers & Salads</h2>
+        <div class="menu-items-list">
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Moroccan Salad Assortment</h3>
+              <p>
+                Selection of traditional salads: Zaalouk (eggplant caviar), 
+                Taktouka (peppers and tomatoes), Carrots with Chermoula, Marinated Beets
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Vegetarian</span>
+                <span class="meta-tag">Homemade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Assorted Briouates</h3>
+              <p>
+                Crispy pastries filled with your choice: spiced ground meat, 
+                cheese and parsley, or shrimp with chermoula
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Specialty</span>
+                <span class="meta-tag">6 pieces</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Chicken Pastilla</h3>
+              <p>
+                Traditional phyllo pastry with almonds, shredded chicken, hard-boiled eggs, 
+                cinnamon and powdered sugar - A perfect blend of sweet and savory
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Chef's Special</span>
+                <span class="meta-tag">Signature</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tajines -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-fire-alt"></i> Tajines</h2>
+        <div class="menu-items-list">
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Lamb Tajine with Seasonal Vegetables</h3>
+              <p>
+                Tender lamb slow-cooked with fresh seasonal vegetables, 
+                prunes, dried apricots, roasted almonds and honey - Slow-cooked with Moroccan spices
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Best Seller</span>
+                <span class="meta-tag">Main Course</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Chicken Tajine with Preserved Lemon & Olives</h3>
+              <p>
+                Tender chicken pieces with homemade preserved lemons, purple olives, 
+                saffron, ginger and fresh cilantro
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Classic</span>
+                <span class="meta-tag">Main Course</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Kefta Tajine with Eggs</h3>
+              <p>
+                Spiced ground meat meatballs, simmered in an aromatic tomato sauce, 
+                topped with poached eggs
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Traditional</span>
+                <span class="meta-tag">Hearty</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Chicken Deghmira Tajine</h3>
+              <p>
+                Chicken braised with caramelized onions, raisins, 
+                almonds and a subtle blend of cinnamon and saffron
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Sweet & Fragrant</span>
+                <span class="meta-tag">Specialty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couscous -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-wheat-awn"></i> Couscous</h2>
+        <div class="menu-items-list">
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Royal Couscous (Lamb, Chicken & Merguez)</h3>
+              <p>
+                Fine hand-rolled semolina, accompanied by seasonal vegetables, 
+                tender lamb, spiced chicken and homemade merguez - Aromatic broth
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Generous</span>
+                <span class="meta-tag">For 1-2 people</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Seven Vegetable Couscous</h3>
+              <p>
+                Light semolina served with carrots, turnips, zucchini, pumpkin, 
+                cabbage, chickpeas and onions - Spiced broth
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Vegetarian</span>
+                <span class="meta-tag">Healthy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desserts -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-birthday-cake"></i> Desserts & Sweets</h2>
+        <div class="menu-items-list">
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Assortment of Moroccan Pastries</h3>
+              <p>
+                Selection of traditional cookies: Gazelle Horns, Chebakia, 
+                Baklava, Almond Ghriba, Makrout
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Homemade</span>
+                <span class="meta-tag">6 pieces</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Jouhara (Royal Cake)</h3>
+              <p>
+                Delicious almond cake, scented with orange blossom water, 
+                artfully decorated - A jewel of Moroccan pastry
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Signature</span>
+                <span class="meta-tag">Refined</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Fresh Seasonal Fruit Basket</h3>
+              <p>
+                Assortment of fresh and juicy fruits according to the season, 
+                beautifully presented
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Fresh</span>
+                <span class="meta-tag">Light</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beverages -->
+    <section class="menu-category">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-mug-hot"></i> Beverages</h2>
+        <div class="menu-items-list">
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Traditional Mint Tea</h3>
+              <p>
+                Chinese green tea infused with fresh mint and sugar, 
+                served in traditional Moroccan service
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Signature</span>
+                <span class="meta-tag">Included</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Fresh Pressed Fruit Juices</h3>
+              <p>
+                Orange, lemon, grapefruit, or mixed juices - 
+                Freshly pressed to order
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">100% Natural</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-item-row">
+            <div class="menu-item-details">
+              <h3>Cold Drinks</h3>
+              <p>
+                Mineral water (still/sparkling), sodas, Moroccan lemonades
+              </p>
+              <div class="menu-item-meta">
+                <span class="meta-tag">Non-Alcoholic</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Set Menu -->
+    <section class="menu-category" style="background: var(--gradient-navy);">
+      <div class="container">
+        <h2 class="category-title"><i class="fas fa-star"></i> Discovery Set Menu</h2>
+        
+        <div class="pricing-card" style="max-width: 600px; margin: 0 auto;">
+          <div class="pricing-icon"><i class="fas fa-concierge-bell"></i></div>
+          <h3>Complete Menu</h3>
+          <div class="price">
+            <span class="currency">MAD</span>
+            <span class="amount">500+</span>
+            <span class="period">per person</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i class="fas fa-check"></i> Assortiment of Moroccan appetizers</li>
+            <li><i class="fas fa-check"></i> Choice of main course (Tajine or Couscous)</li>
+            <li><i class="fas fa-check"></i> Platter of pastries and fruits</li>
+            <li><i class="fas fa-check"></i> Traditional mint tea</li>
+            <li><i class="fas fa-check"></i> Live musical ambiance</li>
+            <li><i class="fas fa-check"></i> Refined service in an authentic setting</li>
+          </ul>
+          <a href="index.html#contact" class="btn btn-primary">Reserve Now</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; color: var(--color-sand);">
+          <p><i class="fas fa-info-circle"></i> All our dishes are prepared with fresh, quality ingredients</p>
+          <p><i class="fas fa-leaf"></i> Vegetarian options available upon request</p>
+          <p><i class="fas fa-phone"></i> For groups and private events: <a href="tel:05377-33636" style="color: var(--color-gold);">05377-33636</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-pattern"></div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <h2>
+              <span class="logo-main">Ziryab</span>
+              <span class="logo-sub">مطعم زرياب</span>
+            </h2>
+            <p>
+              Experience authentic Moroccan gastronomy in the heart of Rabat's historic Medina.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Facebook"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link" aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link" aria-label="TripAdvisor"
+                ><i class="fab fa-tripadvisor"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="menu-en.html">Menu</a></li>
+              <li><a href="index.html#gallery">Gallery</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i>
+                <span>10 Impasse Ennajjar<br />Avenue des Consuls, Rabat</span>
+              </li>
+              <li>
+                <i class="fas fa-phone"></i>
+                <a href="tel:05377-33636">05377-33636</a>
+              </li>
+              <li>
+                <i class="fas fa-clock"></i>
+                <span>Open until 02:00</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="divider-pattern"></div>
+          <p>&copy; 2025 Restaurant Ziryab - Rabat. All rights reserved.</p>
+          <p class="crafted">
+            Crafted with <i class="fas fa-heart"></i> for Moroccan dining
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/212537733636?text=Hello%20Restaurant%20Ziryab!%20I%20would%20like%20to%20reserve%20a%20table.%20Thank%20you!" 
+       class="whatsapp-float" 
+       target="_blank"
+       aria-label="Contact us on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
